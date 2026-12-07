@@ -3,90 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital Clock</title>
+  <title>Weather Forecast</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="clock-app">
-    <aside class="sidebar" aria-label="Primary navigation">
-      <button class="brand" data-view="clock" aria-label="Clock home">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <button class="brand" aria-label="Weather home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="7"/><path d="M14 1v4M14 23v4M1 14h4M23 14h4M4.8 4.8l2.8 2.8M20.4 20.4l2.8 2.8M23.2 4.8l-2.8 2.8M7.6 20.4l-2.8 2.8"/><path d="M13 22h10a5 5 0 0 0 0-10 7 7 0 0 0-13.3 2.7A3.7 3.7 0 0 0 13 22Z"/></svg>
       </button>
-      <nav>
-        <button class="nav-item active" data-view="clock" aria-label="Clock" aria-current="page">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" aria-label="Overview">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
         </button>
-        <button class="nav-item" data-view="alarm" aria-label="Alarm">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M5 5l3 3M19 5l-3 3"/></svg>
+        <button class="nav-item" aria-label="Map">
+          <svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></svg>
         </button>
-        <button class="nav-item" data-view="timer" aria-label="Timer">
-          <svg viewBox="0 0 24 24"><path d="M9 2h6M12 2v3"/><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3"/></svg>
+        <button class="nav-item" aria-label="Saved locations">
+          <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
         </button>
-        <button class="nav-item" data-view="world" aria-label="World clock">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.2 3 5 3 8s-.8 5.8-3 8c-2.2-2.2-3-5-3-8s.8-5.8 3-8Z"/></svg>
+        <button class="nav-item" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2H12v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H5.8v-2.6H6a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L7.2 8l1.8-1.8.1.1A1.7 1.7 0 0 0 11 6.6a1.7 1.7 0 0 0 1-1.6v-.2h2.6V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.4 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14h-.2a1.7 1.7 0 0 0-1.2 1Z"/></svg>
         </button>
       </nav>
-      <button class="settings" data-view="settings" aria-label="Settings">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-5l-.3 3a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.3 3h5l.3-3a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.5c.1-.3.1-.6.1-1Z"/></svg>
-      </button>
+      <button class="avatar" aria-label="Profile">JR</button>
     </aside>
 
-    <section class="clock-panel">
+    <section class="content">
       <header class="topbar">
-        <div>
-          <p class="eyebrow" id="sectionLabel">YOUR LOCAL TIME</p>
-          <h1 id="timezoneName">Local Time</h1>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          <input id="citySearch" type="search" placeholder="Search city" autocomplete="off" />
         </div>
-        <button class="format-toggle" id="formatToggle" aria-label="Switch 12 or 24 hour format">
-          <span id="formatLabel">12H</span>
-          <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
+        <button class="unit-toggle" id="unitToggle" aria-label="Change temperature unit"><span class="unit-active">°C</span><span>°F</span></button>
+        <button class="notification" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg>
         </button>
       </header>
 
-      <div id="clockScreen" class="view-content">
-      <section class="hero-clock" aria-live="polite">
-        <div class="clock-orb">
-          <svg class="progress-ring" viewBox="0 0 620 620" aria-hidden="true">
-            <circle class="ring-track" cx="310" cy="310" r="286"></circle>
-            <circle class="ring-progress" id="ringProgress" cx="310" cy="310" r="286"></circle>
-            <g class="tick-marks" id="tickMarks"></g>
-          </svg>
-          <div class="clock-face">
-            <div class="time-row">
-              <span id="timeMain">10:24</span>
-              <span class="seconds" id="seconds">38</span>
+      <div class="dashboard">
+        <section class="main-column">
+          <div class="location-row">
+            <div>
+              <p class="eyebrow">Monday, 7 December</p>
+              <h1 id="cityName">San Francisco</h1>
             </div>
-            <div class="time-meta">
-              <span class="period" id="period">AM</span>
-              <span class="date" id="dateText">MONDAY, DECEMBER 7</span>
-            </div>
+            <button class="locate" id="locateBtn" aria-label="Use current location">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            </button>
           </div>
-        </div>
-      </section>
 
-      <footer class="clock-footer">
-        <div class="footer-stat">
-          <div class="stat-icon sun">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
-          </div>
-          <div><span>Sunrise</span><strong id="sunrise">06:42 AM</strong></div>
-        </div>
-        <div class="footer-stat">
-          <div class="stat-icon moon">
-            <svg viewBox="0 0 24 24"><path d="M20 15.2A8 8 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/></svg>
-          </div>
-          <div><span>Sunset</span><strong id="sunset">05:18 PM</strong></div>
-        </div>
-        <div class="footer-stat offset">
-          <div class="offset-dot"></div>
-          <div><span>UTC Offset</span><strong id="utcOffset">UTC +05:30</strong></div>
-        </div>
-      </footer>
+          <section class="current-card">
+            <div class="current-weather">
+              <div class="sun-icon" aria-label="Sunny">
+                <span class="sun-core"></span>
+              </div>
+              <div>
+                <div class="temperature"><span id="currentTemp">18</span><sup>°</sup></div>
+                <p class="condition" id="condition">Sunny</p>
+                <p class="feels">Feels like <span id="feelsTemp">17°</span></p>
+              </div>
+            </div>
+            <div class="current-details">
+              <div><span class="detail-icon">↗</span><p><b id="wind">12 km/h</b><small>Wind</small></p></div>
+              <div><span class="detail-icon">◒</span><p><b id="humidity">64%</b><small>Humidity</small></p></div>
+              <div><span class="detail-icon">◎</span><p><b id="pressure">1018 hPa</b><small>Pressure</small></p></div>
+            </div>
+          </section>
+
+          <section class="hourly-section">
+            <div class="section-heading"><h2>Today</h2><button id="seeDetails">See details <span>→</span></button></div>
+            <div class="hourly-row" id="hourlyRow">
+              <article class="hour-card active"><time>Now</time><div class="mini-sun">☀</div><strong>18°</strong></article>
+              <article class="hour-card"><time>11:00</time><div class="mini-sun">☀</div><strong>19°</strong></article>
+              <article class="hour-card"><time>12:00</time><div class="mini-sun">☀</div><strong>20°</strong></article>
+              <article class="hour-card"><time>13:00</time><div class="mini-cloud">☁</div><strong>21°</strong></article>
+              <article class="hour-card"><time>14:00</time><div class="mini-cloud">☁</div><strong>20°</strong></article>
+              <article class="hour-card"><time>15:00</time><div class="mini-sun">☀</div><strong>19°</strong></article>
+              <article class="hour-card"><time>16:00</time><div class="mini-sun">☀</div><strong>18°</strong></article>
+              <article class="hour-card"><time>17:00</time><div class="mini-sun">☀</div><strong>17°</strong></article>
+            </div>
+          </section>
+        </section>
+
+        <aside class="right-column">
+          <section class="forecast-card">
+            <div class="section-heading"><h2>7-day forecast</h2></div>
+            <div class="forecast-list">
+              <article class="forecast-row today"><span>Today</span><div class="forecast-icon sunny">☀</div><strong>18° <small>/ 12°</small></strong></article>
+              <article class="forecast-row"><span>Tue</span><div class="forecast-icon partly">☁</div><strong>17° <small>/ 11°</small></strong></article>
+              <article class="forecast-row"><span>Wed</span><div class="forecast-icon rainy">☂</div><strong>16° <small>/ 10°</small></strong></article>
+              <article class="forecast-row"><span>Thu</span><div class="forecast-icon sunny">☀</div><strong>19° <small>/ 12°</small></strong></article>
+              <article class="forecast-row"><span>Fri</span><div class="forecast-icon sunny">☀</div><strong>21° <small>/ 13°</small></strong></article>
+              <article class="forecast-row"><span>Sat</span><div class="forecast-icon partly">☁</div><strong>20° <small>/ 14°</small></strong></article>
+              <article class="forecast-row"><span>Sun</span><div class="forecast-icon rainy">☂</div><strong>17° <small>/ 11°</small></strong></article>
+            </div>
+          </section>
+
+          <section class="sun-card">
+            <div class="sun-heading"><h3>Sunrise & Sunset</h3><span id="dayLength">10h 32m</span></div>
+            <div class="sun-arc">
+              <div class="arc"></div>
+              <div class="arc-sun"></div>
+              <div class="horizon"></div>
+            </div>
+            <div class="sun-times"><div><span>Sunrise</span><b>07:18 AM</b></div><div><span>Sunset</span><b>05:50 PM</b></div></div>
+          </section>
+        </aside>
       </div>
-      <section id="secondaryScreen" class="secondary-screen" aria-live="polite" hidden></section>
     </section>
   </main>
   <script src="script.js"></script>

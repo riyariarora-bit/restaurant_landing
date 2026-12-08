@@ -4,7 +4,7 @@ A responsive Mediterranean restaurant landing page built with HTML, CSS, and Jav
 
 ## Live Website
 
-https://riyariarora-bit.github.io/Weather-forecasting/
+[https://github.com/riyariarora-bit/restaurant_landing]
 
 ## Features
 

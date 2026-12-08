@@ -3,119 +3,173 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weather Forecast</title>
+  <meta name="theme-color" content="#18251e" />
+  <title>Selene — Mediterranean Dining</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="app-shell">
-    <aside class="sidebar">
-      <button class="brand" aria-label="Weather home">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="7"/><path d="M14 1v4M14 23v4M1 14h4M23 14h4M4.8 4.8l2.8 2.8M20.4 20.4l2.8 2.8M23.2 4.8l-2.8 2.8M7.6 20.4l-2.8 2.8"/><path d="M13 22h10a5 5 0 0 0 0-10 7 7 0 0 0-13.3 2.7A3.7 3.7 0 0 0 13 22Z"/></svg>
+  <header class="hero" id="home">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Selene home">
+        <span class="brand-mark">S</span>
+        <span>SELENE</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
       </button>
-      <nav class="nav-list" aria-label="Main navigation">
-        <button class="nav-item active" aria-label="Overview">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-        </button>
-        <button class="nav-item" aria-label="Map">
-          <svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></svg>
-        </button>
-        <button class="nav-item" aria-label="Saved locations">
-          <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
-        </button>
-        <button class="nav-item" aria-label="Settings">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2H12v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H5.8v-2.6H6a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L7.2 8l1.8-1.8.1.1A1.7 1.7 0 0 0 11 6.6a1.7 1.7 0 0 0 1-1.6v-.2h2.6V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.4 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14h-.2a1.7 1.7 0 0 0-1.2 1Z"/></svg>
-        </button>
-      </nav>
-      <button class="avatar" aria-label="Profile">JR</button>
+      <div class="nav-links">
+        <a href="#story">Our story</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit</a>
+      </div>
+      <button class="button button-outline reserve-trigger">Reserve a table</button>
+    </nav>
+
+    <div class="hero-content container">
+      <p class="eyebrow">Mediterranean kitchen · Athens</p>
+      <h1>Food that feels<br><em>like a memory.</em></h1>
+      <p class="hero-copy">Season-led plates, warm hospitality, and the quiet<br class="desktop-break"> glow of the Aegean at every table.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#menu">Explore our menu</a>
+        <button class="text-link reserve-trigger">Book a table <span>↗</span></button>
+      </div>
+    </div>
+
+    <aside class="hero-aside" aria-label="Restaurant information">
+      <div class="aside-line"></div>
+      <p>Open daily</p>
+      <strong>17:00 — 00:00</strong>
     </aside>
+  </header>
 
-    <section class="content">
-      <header class="topbar">
-        <div class="search-wrap">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
-          <input id="citySearch" type="search" placeholder="Search city" autocomplete="off" />
+  <main>
+    <section class="story section" id="story">
+      <div class="container story-grid">
+        <div class="story-image-wrap reveal">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85" alt="Candlelit restaurant table set for dinner">
+          <div class="image-caption"><span>Est.</span><strong>2014</strong></div>
         </div>
-        <button class="unit-toggle" id="unitToggle" aria-label="Change temperature unit"><span class="unit-active">°C</span><span>°F</span></button>
-        <button class="notification" aria-label="Notifications">
-          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg>
-        </button>
-      </header>
+        <div class="story-copy reveal">
+          <p class="section-kicker">Our story</p>
+          <h2>Rooted in tradition,<br><em>made for tonight.</em></h2>
+          <p>Selene began around a family table in Plaka, where recipes traveled through generations and dinner lasted until the candles burned low.</p>
+          <p>Today, chef Eleni Kosta brings that same spirit to a seasonal menu shaped by small farms, fishing boats, and the changing light of the coast.</p>
+          <a class="arrow-link" href="#visit">Discover Selene <span>→</span></a>
+        </div>
+      </div>
+    </section>
 
-      <div class="dashboard">
-        <section class="main-column">
-          <div class="location-row">
-            <div>
-              <p class="eyebrow">Monday, 7 December</p>
-              <h1 id="cityName">San Francisco</h1>
-            </div>
-            <button class="locate" id="locateBtn" aria-label="Use current location">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-            </button>
+    <section class="menu-section section" id="menu">
+      <div class="container">
+        <header class="menu-header reveal">
+          <div>
+            <p class="section-kicker">From our kitchen</p>
+            <h2>Seasonal favorites</h2>
           </div>
+          <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+            <button class="active" role="tab" aria-selected="true" data-category="dinner">Dinner</button>
+            <button role="tab" aria-selected="false" data-category="lunch">Lunch</button>
+            <button role="tab" aria-selected="false" data-category="dessert">Dessert</button>
+          </div>
+        </header>
 
-          <section class="current-card">
-            <div class="current-weather">
-              <div class="sun-icon" aria-label="Sunny">
-                <span class="sun-core"></span>
-              </div>
-              <div>
-                <div class="temperature"><span id="currentTemp">18</span><sup>°</sup></div>
-                <p class="condition" id="condition">Sunny</p>
-                <p class="feels">Feels like <span id="feelsTemp">17°</span></p>
-              </div>
+        <div class="dish-grid" id="dishGrid">
+          <article class="dish-card reveal">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Sea bass with vegetables">
+              <span>Chef's choice</span>
             </div>
-            <div class="current-details">
-              <div><span class="detail-icon">↗</span><p><b id="wind">12 km/h</b><small>Wind</small></p></div>
-              <div><span class="detail-icon">◒</span><p><b id="humidity">64%</b><small>Humidity</small></p></div>
-              <div><span class="detail-icon">◎</span><p><b id="pressure">1018 hPa</b><small>Pressure</small></p></div>
+            <div class="dish-info">
+              <div><h3>Charred Sea Bass</h3><strong>€28</strong></div>
+              <p>Fennel, lemon leaf, green olive</p>
             </div>
-          </section>
+          </article>
+          <article class="dish-card reveal">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1542528180-a1208c5169a5?auto=format&fit=crop&w=700&q=85" alt="Mediterranean lamb dish">
+            </div>
+            <div class="dish-info">
+              <div><h3>Slow Lamb Shoulder</h3><strong>€32</strong></div>
+              <p>Eggplant, oregano, smoked yogurt</p>
+            </div>
+          </article>
+          <article class="dish-card reveal">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=700&q=85" alt="Fresh Mediterranean vegetable plate">
+            </div>
+            <div class="dish-info">
+              <div><h3>Garden Tasting</h3><strong>€24</strong></div>
+              <p>Heirloom tomato, herbs, feta</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-          <section class="hourly-section">
-            <div class="section-heading"><h2>Today</h2><button id="seeDetails">See details <span>→</span></button></div>
-            <div class="hourly-row" id="hourlyRow">
-              <article class="hour-card active"><time>Now</time><div class="mini-sun">☀</div><strong>18°</strong></article>
-              <article class="hour-card"><time>11:00</time><div class="mini-sun">☀</div><strong>19°</strong></article>
-              <article class="hour-card"><time>12:00</time><div class="mini-sun">☀</div><strong>20°</strong></article>
-              <article class="hour-card"><time>13:00</time><div class="mini-cloud">☁</div><strong>21°</strong></article>
-              <article class="hour-card"><time>14:00</time><div class="mini-cloud">☁</div><strong>20°</strong></article>
-              <article class="hour-card"><time>15:00</time><div class="mini-sun">☀</div><strong>19°</strong></article>
-              <article class="hour-card"><time>16:00</time><div class="mini-sun">☀</div><strong>18°</strong></article>
-              <article class="hour-card"><time>17:00</time><div class="mini-sun">☀</div><strong>17°</strong></article>
-            </div>
-          </section>
-        </section>
+    <section class="quote-section" id="gallery">
+      <div class="gallery-photo photo-one"></div>
+      <div class="quote-card">
+        <span class="quote-mark">“</span>
+        <blockquote>There is no better way to remember a place than through the table it set for you.</blockquote>
+        <p>— Eleni Kosta, Chef & Founder</p>
+      </div>
+      <div class="gallery-photo photo-two"></div>
+    </section>
 
-        <aside class="right-column">
-          <section class="forecast-card">
-            <div class="section-heading"><h2>7-day forecast</h2></div>
-            <div class="forecast-list">
-              <article class="forecast-row today"><span>Today</span><div class="forecast-icon sunny">☀</div><strong>18° <small>/ 12°</small></strong></article>
-              <article class="forecast-row"><span>Tue</span><div class="forecast-icon partly">☁</div><strong>17° <small>/ 11°</small></strong></article>
-              <article class="forecast-row"><span>Wed</span><div class="forecast-icon rainy">☂</div><strong>16° <small>/ 10°</small></strong></article>
-              <article class="forecast-row"><span>Thu</span><div class="forecast-icon sunny">☀</div><strong>19° <small>/ 12°</small></strong></article>
-              <article class="forecast-row"><span>Fri</span><div class="forecast-icon sunny">☀</div><strong>21° <small>/ 13°</small></strong></article>
-              <article class="forecast-row"><span>Sat</span><div class="forecast-icon partly">☁</div><strong>20° <small>/ 14°</small></strong></article>
-              <article class="forecast-row"><span>Sun</span><div class="forecast-icon rainy">☂</div><strong>17° <small>/ 11°</small></strong></article>
-            </div>
-          </section>
-
-          <section class="sun-card">
-            <div class="sun-heading"><h3>Sunrise & Sunset</h3><span id="dayLength">10h 32m</span></div>
-            <div class="sun-arc">
-              <div class="arc"></div>
-              <div class="arc-sun"></div>
-              <div class="horizon"></div>
-            </div>
-            <div class="sun-times"><div><span>Sunrise</span><b>07:18 AM</b></div><div><span>Sunset</span><b>05:50 PM</b></div></div>
-          </section>
-        </aside>
+    <section class="visit section" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-copy reveal">
+          <p class="section-kicker">Join us</p>
+          <h2>Your table<br><em>is waiting.</em></h2>
+          <p>We keep a few tables for walk-ins each evening.<br>For parties of six or more, please call us directly.</p>
+          <button class="button button-dark reserve-trigger">Reserve a table</button>
+        </div>
+        <div class="visit-details reveal">
+          <div>
+            <span>Address</span>
+            <p>18 Lysikratous Street<br>Plaka, Athens 105 58</p>
+          </div>
+          <div>
+            <span>Hours</span>
+            <p>Mon — Sun<br>17:00 — 00:00</p>
+          </div>
+          <div>
+            <span>Contact</span>
+            <p>+30 210 555 0148<br>hello@seleneathens.com</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark">S</span><span>SELENE</span></a>
+      <p>© 2026 Selene Athens</p>
+      <div><a href="#">Instagram</a><a href="#">Facebook</a></div>
+    </div>
+  </footer>
+
+  <dialog class="reservation-modal" id="reservationModal">
+    <button class="modal-close" aria-label="Close reservation form">×</button>
+    <p class="section-kicker">Reservations</p>
+    <h2>Book your table</h2>
+    <form id="reservationForm">
+      <label>Name<input type="text" name="name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <div class="form-row">
+        <label>Date<input type="date" name="date" required></label>
+        <label>Guests<select name="guests"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option></select></label>
+      </div>
+      <button class="button button-dark" type="submit">Request reservation</button>
+      <p class="form-status" role="status"></p>
+    </form>
+  </dialog>
+
   <script src="script.js"></script>
 </body>
 </html>

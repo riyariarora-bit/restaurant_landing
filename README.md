@@ -1,6 +1,6 @@
-# Weather Forecasting Website
+# Selene Restaurant Landing Page
 
-A responsive weather forecast dashboard built with HTML, CSS, and JavaScript.
+A responsive Mediterranean restaurant landing page built with HTML, CSS, and JavaScript.
 
 ## Live Website
 
@@ -8,22 +8,11 @@ https://riyariarora-bit.github.io/Weather-forecasting/
 
 ## Features
 
-- Current weather overview
-- Hourly forecast
-- 7-day forecast
-- Sunrise and sunset information
-- City search
-- Celsius and Fahrenheit switching
+- Restaurant story and seasonal menu
+- Interactive dinner, lunch, and dessert categories
+- Reservation dialog
+- Gallery presentation
 - Responsive desktop and mobile layouts
-
-## Supported Cities
-
-- San Francisco
-- New York
-- London
-- Tokyo
-- Dubai
-- Sydney
 
 ## Run Locally
 
